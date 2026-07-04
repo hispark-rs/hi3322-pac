@@ -1,0 +1,20 @@
+[package]
+name = "hi3322-pac"
+version = "0.1.0"
+edition = "2024"
+description = "Peripheral Access Crate for HiSilicon HI3322, generated via svd2rust from hi3322-svd"
+license = "MIT"
+repository = "https://github.com/hispark-rs/hi3322-pac"
+keywords = ["hi3322", "hisilicon", "riscv", "svd2rust"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[dependencies]
+critical-section = { version = "1", optional = true }
+vcell = "0.1"
+
+[target.'cfg(target_arch = "riscv32")'.dependencies]
+riscv = "0.13"
+
+[features]
+default = ["critical-section"]
+rt = []
